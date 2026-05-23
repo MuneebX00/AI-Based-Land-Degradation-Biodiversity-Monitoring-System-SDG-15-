@@ -1,0 +1,14 @@
+ALDBMS Model Evaluation Report (leakage-free pipeline)
+=======================================================
+Samples: 500
+Features (no ndvi_category): ['ndvi_value', 'latitude', 'longitude', 'district_encoded', 'seasonal_ndvi', 'avg_temperature', 'avg_rainfall', 'avg_humidity', 'drought_index', 'ndvi_trend', 'ndvi_volatility', 'risk_score']
+Risk score included: True
+
+random_forest: test_acc=0.9700 cv=0.9460±0.0338
+xgboost: test_acc=0.9700 cv=0.9320±0.0312
+gradient_boosting: test_acc=0.9700 cv=0.8200±0.1764
+logistic_regression: test_acc=0.9300 cv=0.8180±0.1466
+knn: test_acc=0.9000 cv=0.6780±0.1790
+decision_tree: test_acc=0.9500 cv=0.9320±0.0279
+
+Best model: random_forest

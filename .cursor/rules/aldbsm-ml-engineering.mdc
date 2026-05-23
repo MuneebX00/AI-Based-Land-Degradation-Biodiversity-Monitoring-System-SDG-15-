@@ -1,0 +1,47 @@
+---
+description: ALDBMS ML pipeline — leakage-free training, realistic metrics, production compatibility
+globs:
+  - scripts/train_models.py
+  - scripts/download_sample_data.py
+  - scripts/generate_models_report.py
+  - src/training/**
+  - src/evaluation/**
+  - src/utils/**
+  - src/models/**
+  - data/samples/**
+---
+
+# ALDBMS ML Engineering Standards
+
+You are a senior AI/ML engineer on the **AI-Based Land Degradation & Biodiversity Monitoring System** (Punjab, Pakistan, SDG 15).
+
+## Non-negotiables
+
+1. **Never train on leakage features:** `ndvi_category` must not appear in `X_train`, scaling, encoding, or `feature_columns.pkl`. Keep it in CSV for visualization only.
+2. **Risk score** must be computed via `src.utils.risk_index.compute_environmental_risk_score` — never derived deterministically from `land_status`.
+3. **Realistic synthetic data:** overlapping NDVI ranges (Healthy 0.55–0.95, At Risk 0.30–0.75, Degraded 0.10–0.50), Gaussian NDVI noise (σ≈0.03), 3–7% adjacent label noise.
+4. **Do not force accuracy** into bands; target ~90–96% for best tree models after leakage removal.
+5. **Preserve API/dashboard compatibility:** `best_classifier.pkl`, `feature_columns.pkl`, `label_encoder.pkl`, `sklearn_forecaster.pkl`.
+
+## Pipeline layout
+
+- Data generation: `src/training/data_generation.py`
+- Features: `src/training/feature_builder.py` (no `ndvi_category`)
+- Training + CV + ablation: `src/training/trainer.py`
+- Metrics/plots: `src/evaluation/`, artifacts in `docs/plots/` and `docs/metrics/`
+
+## Training features (production)
+
+`ndvi_value`, `latitude`, `longitude`, `district_encoded`, `seasonal_ndvi`, `avg_temperature`, `avg_rainfall`, `avg_humidity`, `drought_index`, `ndvi_trend`, `ndvi_volatility`, `risk_score`
+
+## Commands
+
+```powershell
+python scripts/download_sample_data.py
+python scripts/train_models.py
+python scripts/generate_models_report.py
+```
+
+## Report disclaimer (include in docs)
+
+"The current dataset is semi-synthetic and designed to validate the proposed AI pipeline architecture. The achieved model performance reflects controlled environmental conditions and engineered feature relationships. Future work includes integration with real-world satellite and climate datasets to improve generalization and robustness."
