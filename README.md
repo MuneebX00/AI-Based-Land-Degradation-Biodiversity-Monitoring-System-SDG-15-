@@ -9,25 +9,28 @@ An end-to-end AI system that monitors land health across Punjab using satellite 
 
 ## Quick Start
 
+### 1. Backend API (FastAPI)
 ```bash
 pip install -r requirements.txt
 copy .env.example .env
 python scripts/download_sample_data.py
 python scripts/train_models.py
-streamlit run src/dashboard/app.py
+uvicorn src.api.main:app --reload --port 8000
+```
+
+### 2. React Dashboard (Next.js 14)
+```bash
+cd aldbms-dashboard
+npm install
+npm run dev
 ```
 
 | Service | URL |
 |---------|-----|
-| Dashboard | http://localhost:8501 |
+| Next.js Dashboard | http://localhost:3000 |
+| Streamlit Dashboard | http://localhost:8501 (legacy) |
 | API | http://localhost:8000 |
 | API Docs | http://localhost:8000/docs |
-
-Optional API:
-
-```bash
-uvicorn src.api.main:app --reload --port 8000
-```
 
 ---
 
